@@ -1,8 +1,8 @@
-dist-app/
 node_modules/
 server/data/
 client/build/
+dist-app/
 *.log
 .DS_Store
 .env
-.exe
+*.exe
