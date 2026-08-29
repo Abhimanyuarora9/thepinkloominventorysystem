@@ -721,7 +721,7 @@ async function start(port) {
   await ensureSeeded();
   await ensureAdminSeeded();
   const p = port || PORT;
-  return app.listen(p, () => console.log(`Pink Loom server running on http://localhost:${p}`));
+  return app.listen(p, '0.0.0.0', () => console.log(`Pink Loom server running on http://localhost:${p}`));
 }
 
 // If run directly (node index.js), start immediately. If required by Electron, it calls start(port).
