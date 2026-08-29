@@ -1,0 +1,58 @@
+{
+  "name": "pinkloom-inventory-billing",
+  "version": "1.0.0",
+  "description": "The Pink Loom — Inventory & Billing (desktop app)",
+  "author": "The Pink Loom",
+  "main": "electron/main.js",
+  "private": true,
+  "scripts": {
+    "install-all": "npm install && npm install --prefix server && npm install --prefix client",
+    "server": "npm start --prefix server",
+    "client": "npm start --prefix client",
+    "build-client": "npm run build --prefix client",
+    "seed": "node server/seed.js",
+    "web": "npm run build-client && npm start --prefix server",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "electron": "electron .",
+    "dist": "npm install --prefix server && npm install --prefix client && npm run build-client && electron-builder --win"
+  },
+  "build": {
+    "appId": "com.pinkloom.inventory",
+    "productName": "The Pink Loom",
+    "copyright": "Copyright © 2026 The Pink Loom",
+    "directories": {
+      "output": "dist-app",
+      "buildResources": "electron"
+    },
+    "files": [
+      "electron/**/*",
+      "server/**/*",
+      "client/build/**/*",
+      "!**/node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}",
+      "!**/node_modules/.bin",
+      "!server/data/**/*"
+    ],
+    "extraMetadata": { "main": "electron/main.js" },
+    "asar": true,
+    "asarUnpack": [ "server/**/*" ],
+    "win": {
+      "target": [ { "target": "nsis", "arch": ["x64"] } ],
+      "icon": "electron/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "The Pink Loom",
+      "installerIcon": "electron/icon.ico",
+      "uninstallerIcon": "electron/icon.ico"
+    }
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "electron": "^31.3.1",
+    "electron-builder": "^24.13.3"
+  }
+}

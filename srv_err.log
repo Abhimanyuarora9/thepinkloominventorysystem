@@ -1,0 +1,2204 @@
+MongoServerSelectionError: getaddrinfo ENOTFOUND ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: getaddrinfo ENOTFOUND ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: Error: getaddrinfo ENOTFOUND ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net
+        at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26) {
+      errno: -3008,
+      code: 'ENOTFOUND',
+      syscall: 'getaddrinfo',
+      hostname: 'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at listOnTimeout (node:internal/timers:567:9)
+    at process.processTimers (node:internal/timers:541:7)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at listOnTimeout (node:internal/timers:567:9)
+    at process.processTimers (node:internal/timers:541:7)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at listOnTimeout (node:internal/timers:567:9)
+    at process.processTimers (node:internal/timers:541:7)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at listOnTimeout (node:internal/timers:567:9)
+    at process.processTimers (node:internal/timers:541:7)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at listOnTimeout (node:internal/timers:567:9)
+    at process.processTimers (node:internal/timers:541:7)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at listOnTimeout (node:internal/timers:567:9)
+    at process.processTimers (node:internal/timers:541:7)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at listOnTimeout (node:internal/timers:567:9)
+    at process.processTimers (node:internal/timers:541:7)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at listOnTimeout (node:internal/timers:567:9)
+    at process.processTimers (node:internal/timers:541:7)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at listOnTimeout (node:internal/timers:567:9)
+    at process.processTimers (node:internal/timers:541:7)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000156'),
+    maxSetVersion: 72,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000159'),
+    maxSetVersion: 90,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}
+MongoServerSelectionError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+
+    at Topology.selectServer (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\sdam\topology.js:327:38)
+    at async tryOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:148:18)
+    at async executeOperation (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\operations\execute_operation.js:78:16)
+    at async FindCursor._initialize (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:632:27)
+    at async FindCursor.fetchBatch (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:666:13)
+    at async FindCursor.next (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:342:17)
+    at async [Symbol.asyncIterator] (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:250:34)
+    at async FindCursor.toArray (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cursor\abstract_cursor.js:422:26)
+    at async model.Query._find (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongoose\lib\query.js:2430:14) {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'ReplicaSetNoPrimary',
+    servers: Map(3) {
+      'ac-cbfg5gb-shard-00-00.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-01.yux2fbz.mongodb.net:27017' => [ServerDescription],
+      'ac-cbfg5gb-shard-00-02.yux2fbz.mongodb.net:27017' => [ServerDescription]
+    },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: 'atlas-cki8tx-shard-0',
+    maxElectionId: new ObjectId('7fffffff0000000000000159'),
+    maxSetVersion: 90,
+    commonWireVersion: 0,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+  
+      at TLSSocket.<anonymous> (C:\Users\pc\Downloads\Code\files\pinkloom-desktop\pinkloom\server\node_modules\mongodb\lib\cmap\connect.js:286:44)
+      at Object.onceWrapper (node:events:631:26)
+      at TLSSocket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errorLabelSet: Set(1) { 'ResetPool' },
+    beforeHandshake: false,
+    [cause]: [Error: FC780000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:openssl\ssl\record\rec_layer_s3.c:918:SSL alert number 80
+    ] {
+      library: 'SSL routines',
+      reason: 'tlsv1 alert internal error',
+      code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'
+    }
+  }
+}

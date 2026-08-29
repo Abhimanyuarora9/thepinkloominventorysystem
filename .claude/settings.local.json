@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(npm install --no-audit --no-fund 2>&1)",
+      "PowerShell(npm install --prefix server --no-audit --no-fund 2>&1)",
+      "PowerShell(node seed.js)",
+      "PowerShell(node server/seed.js)",
+      "PowerShell(node \"C:\\\\Users\\\\pc\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-pc-Downloads-Code-files-pinkloom-desktop-pinkloom\\\\593ff865-9f79-4815-9bf3-a8b6320e604d\\\\scratchpad\\\\cleanup.js\")",
+      "PowerShell(node _cleanup_tmp.js)",
+      "PowerShell(cd client; npx eslint src/views/Products.js --no-eslintrc --parser-options=ecmaVersion:2021,sourceType:module,ecmaFeatures:{jsx:true} 2>&1 | Select-Object -First 60)",
+      "PowerShell($env:CI='true'; npx react-scripts build 2>&1 | Select-Object -Last 60)",
+      "PowerShell(Set-Location client; $env:CI='true'; npx react-scripts build 2>&1 | Select-Object -Last 40)",
+      "PowerShell(Set-Location client; $env:CI='true'; npx react-scripts build 2>&1 | Select-Object -Last 30)",
+      "PowerShell(Set-Location client; $env:CI='true'; npx react-scripts build 2>&1 | Select-Object -Last 60)",
+      "PowerShell(Set-Location client; $env:CI='true'; npx react-scripts build 2>&1 | Select-Object -Last 50)"
+    ]
+  }
+}
