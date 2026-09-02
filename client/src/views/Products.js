@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { api } from '../api';
 import * as XLSX from 'xlsx';
+import Thumb from '../Thumb';
 
 const blank = { sku: '', name: '', category_id: '', description: '', unit: 'pc', image: '', landing_cost: '', selling_price: '', stock_qty: '', reorder_level: 5 };
 
@@ -26,12 +27,6 @@ function resizeImageFile(file, maxSize = 160, quality = 0.82) {
     };
     reader.readAsDataURL(file);
   });
-}
-
-function Thumb({ src, size = 44 }) {
-  return src
-    ? <img src={src} alt="" style={{ width: size, height: size, borderRadius: 8, objectFit: 'cover', border: '1px solid var(--line)' }} />
-    : <div style={{ width: size, height: size, borderRadius: 8, background: 'var(--cream-2)', border: '1px dashed var(--line)' }} />;
 }
 
 // Columns match the Import Excel format so an exported file can be edited and

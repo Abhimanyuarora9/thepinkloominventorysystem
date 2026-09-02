@@ -86,7 +86,7 @@ th.sortable:hover{color:var(--rose-deep)}
 
 /* Billing */
 .bill-grid{display:grid;grid-template-columns:1fr 350px;gap:20px}
-.cart-item{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
 .qtybox{display:flex;align-items:center;gap:8px}
 .qtybox button{width:27px;height:27px;border-radius:8px;border:1px solid var(--blush);background:#fff;cursor:pointer;font-weight:700;color:var(--rose-deep)}
 .totrow{display:flex;justify-content:space-between;padding:6px 0;font-size:14px}

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../api';
+import Thumb from '../Thumb';
 
 export default function Billing({ money, settings, onDone }) {
   const [products, setProducts] = useState([]);
@@ -21,7 +22,7 @@ export default function Billing({ money, settings, onDone }) {
       setCart(cart.map(c => c.product_id === p.id ? { ...c, qty: c.qty + 1 } : c));
     } else {
       if (p.stock_qty < 1) return setErr(`${p.name} is out of stock`);
-      setCart([...cart, { product_id: p.id, name: p.name, qty: 1, unit_price: p.selling_price, unit_cost: p.landing_cost, stock: p.stock_qty, unit: p.unit }]);
+      setCart([...cart, { product_id: p.id, name: p.name, image: p.image, qty: 1, unit_price: p.selling_price, unit_cost: p.landing_cost, stock: p.stock_qty, unit: p.unit }]);
     }
   };
   const changeQty = (id, delta) => setCart(cart.map(c => {
@@ -66,11 +67,14 @@ export default function Billing({ money, settings, onDone }) {
           <input className="search" style={{ width: '100%', marginBottom: 12 }} placeholder="Search product to add…" value={q} onChange={e => setQ(e.target.value)} />
           <div style={{ maxHeight: 460, overflow: 'auto' }}>
             {filtered.map(p => (
-              <div key={p.id} className="pill" onClick={() => add(p)}>
-                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <strong>{p.name}</strong><span>{money(p.selling_price)}</span>
+              <div key={p.id} className="pill" onClick={() => add(p)} style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+                <Thumb src={p.image} size={40} />
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                    <strong>{p.name}</strong><span>{money(p.selling_price)}</span>
+                  </div>
+                  <div style={{ fontSize: 12, color: '#8a7d84' }}>{p.sku} · {p.stock_qty} {p.unit} in stock</div>
                 </div>
-                <div style={{ fontSize: 12, color: '#8a7d84' }}>{p.sku} · {p.stock_qty} {p.unit} in stock</div>
               </div>
             ))}
           </div>
@@ -82,6 +86,7 @@ export default function Billing({ money, settings, onDone }) {
             {cart.length === 0 && <div className="empty">Tap products to add</div>}
             {cart.map(c => (
               <div className="cart-item" key={c.product_id}>
+                <Thumb src={c.image} size={36} />
                 <div style={{ flex: 1 }}>
                   <div>{c.name}</div>
                   <input type="number" value={c.unit_price} onChange={e => setPrice(c.product_id, e.target.value)}
