@@ -11,6 +11,7 @@ import Billing from './views/Billing';
 import Invoices from './views/Invoices';
 import Returns from './views/Returns';
 import Costing from './views/Costing';
+import Expenses from './views/Expenses';
 
 const NAV = [
   ['dashboard', 'Dashboard', '📊'],
@@ -20,6 +21,7 @@ const NAV = [
   ['purchases', 'Purchases', '🚚'],
   ['invoices', 'Sales History', '📁'],
   ['returns', 'Returns', '↩️'],
+  ['expenses', 'Expenses', '💸'],
   ['costing', 'Landing Cost Calc', '🧮'],
 ];
 
@@ -81,6 +83,7 @@ export default function App() {
         {view === 'purchases' && <Purchases money={money} />}
         {view === 'invoices' && <Invoices money={money} />}
         {view === 'returns' && <Returns money={money} />}
+        {view === 'expenses' && <Expenses money={money} />}
         {view === 'costing' && <Costing />}
         {view === 'users' && user.role === 'admin' && <Users currentUser={user} />}
       </main>

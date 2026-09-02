@@ -3,7 +3,7 @@ const cors = require('cors');
 const path = require('path');
 const {
   mongoose, connect,
-  Category, Product, Purchase, Invoice, InvoiceItem, StockMovement, Setting, Return, User,
+  Category, Product, Purchase, Invoice, InvoiceItem, StockMovement, Setting, Return, User, Expense,
 } = require('./db');
 const { sendInvoiceEmail } = require('./mailer');
 const { hashPassword, comparePassword, signToken, requireAuth, requireAdmin } = require('./auth');
@@ -136,6 +136,13 @@ async function nextInvoiceNo(session) {
   const year = new Date().getFullYear();
   return `PLH-${year}-${String(n).padStart(4, '0')}`;
 }
+
+const sExpense = (x) => ({
+  id: x._id.toString(),
+  description: x.description,
+  amount: x.amount,
+  created_at: x.created_at,
+});
 
 const sUser = (u) => ({
   id: u._id.toString(),
@@ -373,6 +380,29 @@ app.post('/api/purchases', ah(async (req, res) => {
   res.json(result);
 }));
 
+/* ---------------- expenses ---------------- */
+app.get('/api/expenses', ah(async (req, res) => {
+  const rows = await Expense.find({}).sort({ created_at: -1 });
+  res.json(rows.map(sExpense));
+}));
+
+// Bulk-create: the sheet lets the user stage several rows before saving them together.
+app.post('/api/expenses', ah(async (req, res) => {
+  const { items } = req.body || {};
+  if (!items || !items.length) return res.status(400).json({ error: 'items required' });
+  const docs = items
+    .map((it) => ({ description: String(it.description || '').trim(), amount: Number(it.amount) || 0 }))
+    .filter((it) => it.description && it.amount > 0);
+  if (!docs.length) return res.status(400).json({ error: 'no valid expense rows (need a description and amount > 0)' });
+  const created = await Expense.insertMany(docs);
+  res.json(created.map(sExpense));
+}));
+
+app.delete('/api/expenses/:id', ah(async (req, res) => {
+  await Expense.findByIdAndDelete(req.params.id);
+  res.json({ ok: true });
+}));
+
 /* ---------------- invoices (billing) ---------------- */
 app.get('/api/invoices', ah(async (req, res) => {
   const rows = await Invoice.find({}).sort({ created_at: -1 });
@@ -603,6 +633,11 @@ app.get('/api/dashboard', ah(async (req, res) => {
   ]);
   const totalPurchaseSpend = (purchasesAgg[0] || { spent: 0 }).spent;
 
+  const expensesAgg = await Expense.aggregate([
+    { $group: { _id: null, total: { $sum: '$amount' } } },
+  ]);
+  const totalExpenses = (expensesAgg[0] || { total: 0 }).total;
+
   // last 30 days daily sales, net of same-window returns
   const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
   const dailySalesAgg = await Invoice.aggregate([
@@ -667,10 +702,11 @@ app.get('/api/dashboard', ah(async (req, res) => {
     lowStock,
     salesCount: sales.c,
     revenue: sales.revenue - returns.refund,
-    profit: sales.profit - returns.profit,
+    profit: sales.profit - returns.profit - totalExpenses,
     cogs: sales.cogs - returns.cogs,
     totalReturned: returns.refund,
     totalPurchaseSpend,
+    totalExpenses,
     daily,
     topProducts,
     categorySales,

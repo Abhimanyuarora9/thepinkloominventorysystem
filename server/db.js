@@ -110,6 +110,14 @@ const stockMovementSchema = new Schema({
   created_at: { type: Date, default: Date.now },
 });
 
+// Additional business expenses (rent, salaries, utilities, etc.) — netted out
+// of profit on the dashboard alongside cost of goods sold.
+const expenseSchema = new Schema({
+  description: { type: String, required: true },
+  amount: { type: Number, required: true },
+  created_at: { type: Date, default: Date.now },
+});
+
 const settingSchema = new Schema({
   key: { type: String, required: true, unique: true },
   value: { type: String },
@@ -133,6 +141,7 @@ const StockMovement = mongoose.model('StockMovement', stockMovementSchema);
 const Setting = mongoose.model('Setting', settingSchema);
 const Return = mongoose.model('Return', returnSchema);
 const User = mongoose.model('User', userSchema);
+const Expense = mongoose.model('Expense', expenseSchema);
 
 let connectPromise = null;
 function connect() {
@@ -163,4 +172,5 @@ module.exports = {
   Setting,
   Return,
   User,
+  Expense,
 };

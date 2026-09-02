@@ -19,6 +19,7 @@ export default function Dashboard({ money, go }) {
       ['Total Revenue', d.revenue],
       ['Net Profit', d.profit],
       ['Cost of Goods Sold', d.cogs],
+      ['Total Expenses', d.totalExpenses],
       ['Total Returned (refunds)', d.totalReturned],
       ['Sales Count', d.salesCount],
       ['Product Count', d.productCount],
@@ -61,7 +62,8 @@ export default function Dashboard({ money, go }) {
 
       <div className="cards">
         <div className="card"><div className="label">Total Revenue</div><div className="value">{money(d.revenue)}</div><div className="sub">{d.salesCount} sales</div></div>
-        <div className="card"><div className="label">Net Profit</div><div className={'value ' + (d.profit >= 0 ? 'green' : 'red')}>{money(d.profit)}</div><div className="sub">after cost of goods</div></div>
+        <div className="card"><div className="label">Net Profit</div><div className={'value ' + (d.profit >= 0 ? 'green' : 'red')}>{money(d.profit)}</div><div className="sub">after cost of goods & expenses</div></div>
+        <div className="card"><div className="label">Total Expenses</div><div className="value red">{money(d.totalExpenses)}</div><div className="sub">deducted from profit</div></div>
         <div className="card"><div className="label">Inventory Value (cost)</div><div className="value">{money(d.inventoryValue)}</div><div className="sub">{d.productCount} products in stock</div></div>
         <div className="card"><div className="label">Potential Profit</div><div className="value green">{money(d.potentialProfit)}</div><div className="sub">if all stock sells</div></div>
       </div>
