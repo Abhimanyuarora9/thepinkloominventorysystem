@@ -3,7 +3,7 @@ const cors = require('cors');
 const path = require('path');
 const {
   mongoose, connect,
-  Category, Product, Purchase, Invoice, InvoiceItem, StockMovement, Setting, Return, User, Expense,
+  Category, Product, Purchase, Invoice, InvoiceItem, StockMovement, Setting, Return, User, Expense, DeletedInvoice, Discount, Counter,
 } = require('./db');
 const { sendInvoiceEmail } = require('./mailer');
 const { hashPassword, comparePassword, signToken, requireAuth, requireAdmin } = require('./auth');
@@ -82,7 +82,42 @@ const sInvoice = (i) => ({
   total_cost: i.total_cost,
   profit: i.profit,
   status: i.status,
+  notes: i.notes || '',
+  discount_label: i.discount_label || '',
   created_at: i.created_at,
+});
+
+const sDiscount = (x) => ({
+  id: x._id.toString(),
+  label: x.label,
+  min_amount: x.min_amount,
+  percent: x.percent,
+  start_date: x.start_date,
+  end_date: x.end_date,
+  active: x.active,
+});
+
+const sDeletedInvoice = (x) => ({
+  id: x._id.toString(),
+  invoice_no: x.invoice_no,
+  customer_name: x.customer_name,
+  customer_phone: x.customer_phone,
+  customer_email: x.customer_email,
+  subtotal: x.subtotal,
+  discount: x.discount,
+  tax_rate: x.tax_rate,
+  tax_amount: x.tax_amount,
+  total: x.total,
+  total_cost: x.total_cost,
+  profit: x.profit,
+  status: x.status,
+  notes: x.notes,
+  discount_label: x.discount_label || '',
+  invoice_created_at: x.invoice_created_at,
+  items: x.items,
+  returns_reversed: x.returns_reversed,
+  deleted_by: x.deleted_by,
+  deleted_at: x.deleted_at,
 });
 
 const sInvoiceItem = (it) => ({
@@ -131,10 +166,16 @@ async function recordMovement(product_id, change_qty, reason, ref_id, session) {
   );
 }
 
+// Atomic per-year counter — unlike deriving the number from Invoice.countDocuments(),
+// this never goes backward (and so never collides) when bills are deleted.
 async function nextInvoiceNo(session) {
-  const n = (await Invoice.countDocuments({}).session(session)) + 1;
   const year = new Date().getFullYear();
-  return `PLH-${year}-${String(n).padStart(4, '0')}`;
+  const counter = await Counter.findByIdAndUpdate(
+    `invoice_seq_${year}`,
+    { $inc: { seq: 1 } },
+    { upsert: true, new: true, session }
+  );
+  return `PLH-${year}-${String(counter.seq).padStart(4, '0')}`;
 }
 
 const sExpense = (x) => ({
@@ -253,6 +294,47 @@ app.delete('/api/categories/:id', ah(async (req, res) => {
   // Clear category on products first
   await Product.updateMany({ category: id }, { $set: { category: null } });
   await Category.findByIdAndDelete(id);
+  res.json({ ok: true });
+}));
+
+/* ---------------- discounts (tiered auto-apply offers) ---------------- */
+app.get('/api/discounts', ah(async (req, res) => {
+  const rows = await Discount.find({}).sort({ min_amount: 1 });
+  res.json(rows.map(sDiscount));
+}));
+
+app.post('/api/discounts', ah(async (req, res) => {
+  const { label, min_amount, percent, start_date, end_date, active } = req.body;
+  if (!label || min_amount == null || percent == null) return res.status(400).json({ error: 'label, min_amount and percent required' });
+  try {
+    const doc = await Discount.create({
+      label, min_amount: Number(min_amount), percent: Number(percent),
+      start_date: start_date || null, end_date: end_date || null,
+      active: active !== false,
+    });
+    res.json(sDiscount(doc));
+  } catch (e) {
+    res.status(400).json({ error: e.message });
+  }
+}));
+
+app.put('/api/discounts/:id', ah(async (req, res) => {
+  const { label, min_amount, percent, start_date, end_date, active } = req.body;
+  try {
+    const doc = await Discount.findByIdAndUpdate(req.params.id, {
+      label, min_amount: Number(min_amount), percent: Number(percent),
+      start_date: start_date || null, end_date: end_date || null,
+      active: active !== false,
+    }, { new: true, runValidators: true });
+    if (!doc) return res.status(404).json({ error: 'not found' });
+    res.json(sDiscount(doc));
+  } catch (e) {
+    res.status(400).json({ error: e.message });
+  }
+}));
+
+app.delete('/api/discounts/:id', ah(async (req, res) => {
+  await Discount.findByIdAndDelete(req.params.id);
   res.json({ ok: true });
 }));
 
@@ -417,7 +499,7 @@ app.get('/api/invoices/:id', ah(async (req, res) => {
 }));
 
 app.post('/api/invoices', ah(async (req, res) => {
-  const { customer_name, customer_phone, customer_email, items, discount, tax_rate, status } = req.body;
+  const { customer_name, customer_phone, customer_email, items, discount, tax_rate, status, notes, discount_label } = req.body;
   if (!items || !items.length) return res.status(400).json({ error: 'items required' });
 
   const session = await mongoose.startSession();
@@ -455,7 +537,8 @@ app.post('/api/invoices', ah(async (req, res) => {
       const [inv] = await Invoice.create([{
         invoice_no, customer_name: customer_name || 'Walk-in', customer_phone: customer_phone || '',
         customer_email: customer_email || '', subtotal: base, discount: disc, tax_rate: tr,
-        tax_amount, total, total_cost, profit, status: status || 'paid',
+        tax_amount, total, total_cost, profit, status: status || 'paid', notes: notes || '',
+        discount_label: discount_label || '',
       }], { session });
 
       for (const x of prepared) {
@@ -490,15 +573,75 @@ app.put('/api/invoices/:id/status', ah(async (req, res) => {
 
 // General edit — customer details (e.g. fixing a spelling mistake) and/or status.
 app.put('/api/invoices/:id', ah(async (req, res) => {
-  const { customer_name, customer_phone, customer_email, status } = req.body;
+  const { customer_name, customer_phone, customer_email, status, notes } = req.body;
   const update = {};
   if (customer_name !== undefined) update.customer_name = customer_name;
   if (customer_phone !== undefined) update.customer_phone = customer_phone;
   if (customer_email !== undefined) update.customer_email = customer_email;
   if (status !== undefined) update.status = status;
+  if (notes !== undefined) update.notes = notes;
   const doc = await Invoice.findByIdAndUpdate(req.params.id, update, { new: true });
   if (!doc) return res.status(404).json({ error: 'not found' });
   res.json(sInvoice(doc));
+}));
+
+// Deleting a bill fully reverses it: restocks whatever quantity is still "out"
+// (qty minus anything already returned), removes any Returns tied to it (so the
+// dashboard doesn't double-subtract a return against an invoice that no longer
+// exists), and keeps a full snapshot in DeletedInvoice for audit purposes.
+app.delete('/api/invoices/:id', requireAdmin, ah(async (req, res) => {
+  const session = await mongoose.startSession();
+  try {
+    await session.withTransaction(async () => {
+      const inv = await Invoice.findById(req.params.id).session(session);
+      if (!inv) throw new Error('not found');
+      const items = await InvoiceItem.find({ invoice: inv._id }).session(session);
+      const returns = await Return.find({ invoice: inv._id }).session(session);
+
+      const auditItems = [];
+      for (const it of items) {
+        const restockQty = it.qty - (it.returned_qty || 0);
+        if (restockQty > 0) {
+          const p = await Product.findById(it.product).session(session);
+          if (p) {
+            p.stock_qty += restockQty;
+            p.updated_at = new Date();
+            await p.save({ session });
+          }
+          await recordMovement(it.product, restockQty, 'invoice delete: ' + inv.invoice_no, inv._id, session);
+        }
+        auditItems.push({
+          product_name: it.product_name, qty: it.qty, unit_price: it.unit_price, unit_cost: it.unit_cost,
+          line_total: it.line_total, line_profit: it.line_profit, returned_qty: it.returned_qty || 0,
+          restocked_qty: Math.max(0, restockQty),
+        });
+      }
+
+      await DeletedInvoice.create([{
+        invoice_id: inv._id.toString(), invoice_no: inv.invoice_no,
+        customer_name: inv.customer_name, customer_phone: inv.customer_phone, customer_email: inv.customer_email,
+        subtotal: inv.subtotal, discount: inv.discount, tax_rate: inv.tax_rate, tax_amount: inv.tax_amount,
+        total: inv.total, total_cost: inv.total_cost, profit: inv.profit, status: inv.status, notes: inv.notes,
+        discount_label: inv.discount_label, invoice_created_at: inv.created_at, items: auditItems, returns_reversed: returns.length,
+        deleted_by: req.user.email, deleted_at: new Date(),
+      }], { session });
+
+      if (returns.length) await Return.deleteMany({ invoice: inv._id }).session(session);
+      await InvoiceItem.deleteMany({ invoice: inv._id }).session(session);
+      await Invoice.findByIdAndDelete(inv._id).session(session);
+    });
+  } catch (e) {
+    return res.status(400).json({ error: e.message });
+  } finally {
+    await session.endSession();
+  }
+  res.json({ ok: true });
+}));
+
+/* ---------------- deleted invoices (audit trail) ---------------- */
+app.get('/api/deleted-invoices', requireAdmin, ah(async (req, res) => {
+  const rows = await DeletedInvoice.find({}).sort({ deleted_at: -1 });
+  res.json(rows.map(sDeletedInvoice));
 }));
 
 app.post('/api/invoices/:id/email', ah(async (req, res) => {
@@ -752,10 +895,35 @@ async function ensureAdminSeeded() {
   } catch (e) { console.error('admin seed check failed', e.message); }
 }
 
+// One-time migration for installs that already have invoices from the old
+// count-based numbering scheme: bootstraps each year's counter to the highest
+// invoice number actually in use, so numbering continues rather than restarting
+// at 1 (which would immediately collide with existing invoices).
+async function ensureInvoiceCounterSeeded() {
+  try {
+    const invoices = await Invoice.find({}, 'invoice_no');
+    const maxByYear = {};
+    for (const inv of invoices) {
+      const m = /^PLH-(\d{4})-(\d+)$/.exec(inv.invoice_no || '');
+      if (!m) continue;
+      const year = m[1], num = parseInt(m[2], 10);
+      if (!maxByYear[year] || num > maxByYear[year]) maxByYear[year] = num;
+    }
+    for (const [year, maxNum] of Object.entries(maxByYear)) {
+      const key = `invoice_seq_${year}`;
+      const existing = await Counter.findById(key);
+      if (!existing || existing.seq < maxNum) {
+        await Counter.findByIdAndUpdate(key, { seq: maxNum }, { upsert: true });
+      }
+    }
+  } catch (e) { console.error('invoice counter seed check failed', e.message); }
+}
+
 async function start(port) {
   await connect();
   await ensureSeeded();
   await ensureAdminSeeded();
+  await ensureInvoiceCounterSeeded();
   const p = port || PORT;
   return app.listen(p, '0.0.0.0', () => console.log(`Pink Loom server running on http://localhost:${p}`));
 }

@@ -144,6 +144,7 @@ th.sortable:hover{color:var(--rose-deep)}
 .inv-bank div{display:flex;justify-content:space-between;gap:14px;padding:3px 0}
 .inv-bank div span{color:var(--muted);font-size:11.5px}
 
+.inv-internal-note{margin-top:14px;padding:10px 13px;border-radius:10px;background:var(--cream-2);border:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
 .inv-email-box{display:flex;align-items:center;gap:10px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
 .inv-email-box input{padding:9px 12px;border:1.5px solid var(--line);border-radius:9px;font-size:13px;font-family:inherit;background:var(--cream-2)}
 .inv-email-box input:focus{outline:none;border-color:var(--rose);background:#fff}
@@ -154,5 +155,6 @@ th.sortable:hover{color:var(--rose-deep)}
   #invoice-print{position:absolute;left:0;top:0;width:100%;max-width:100%;box-shadow:none;border:none;border-radius:0;padding:30px 40px}
   .modal-actions{display:none!important}
   .inv-email-box{display:none!important}
+  .inv-internal-note{display:none!important}
   .modal-bg{position:static;background:none;padding:0;backdrop-filter:none}
 }

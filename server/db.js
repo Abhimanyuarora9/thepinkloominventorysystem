@@ -61,6 +61,8 @@ const invoiceSchema = new Schema({
   total_cost: { type: Number, required: true, default: 0 }, // landed cost of goods sold
   profit: { type: Number, required: true, default: 0 },
   status: { type: String, required: true, default: 'paid' },
+  notes: { type: String, default: '' }, // free-text comment entered at bill creation
+  discount_label: { type: String, default: '' }, // which offer (if any) was applied, for reporting
   created_at: { type: Date, default: Date.now },
 });
 
@@ -100,6 +102,40 @@ const returnSchema = new Schema({
   created_at: { type: Date, default: Date.now },
 });
 
+// Audit trail of deleted invoices — a full snapshot is kept here since the
+// original Invoice/InvoiceItem/Return docs are hard-deleted when a bill is deleted.
+const deletedInvoiceSchema = new Schema({
+  invoice_id: { type: String, required: true }, // original Invoice._id, for reference (doc no longer exists)
+  invoice_no: { type: String, required: true },
+  customer_name: { type: String, default: '' },
+  customer_phone: { type: String, default: '' },
+  customer_email: { type: String, default: '' },
+  subtotal: { type: Number, default: 0 },
+  discount: { type: Number, default: 0 },
+  tax_rate: { type: Number, default: 0 },
+  tax_amount: { type: Number, default: 0 },
+  total: { type: Number, default: 0 },
+  total_cost: { type: Number, default: 0 },
+  profit: { type: Number, default: 0 },
+  status: { type: String, default: '' },
+  notes: { type: String, default: '' },
+  discount_label: { type: String, default: '' },
+  invoice_created_at: { type: Date }, // when the original bill was created
+  items: [{
+    product_name: String,
+    qty: Number,
+    unit_price: Number,
+    unit_cost: Number,
+    line_total: Number,
+    line_profit: Number,
+    returned_qty: Number,
+    restocked_qty: Number, // how much was actually added back to inventory (qty - returned_qty)
+  }],
+  returns_reversed: { type: Number, default: 0 }, // count of prior Return docs on this invoice, also deleted
+  deleted_by: { type: String, default: '' }, // email of the user who deleted it
+  deleted_at: { type: Date, default: Date.now },
+});
+
 // Full audit of every stock movement
 const stockMovementSchema = new Schema({
   product: { type: Schema.Types.ObjectId, ref: 'Product', required: true },
@@ -116,6 +152,26 @@ const expenseSchema = new Schema({
   description: { type: String, required: true },
   amount: { type: Number, required: true },
   created_at: { type: Date, default: Date.now },
+});
+
+// Tiered auto-applied discounts (e.g. "10% off orders above 300"), optionally
+// restricted to a date window. Billing picks the best qualifying tier itself.
+const discountSchema = new Schema({
+  label: { type: String, required: true },
+  min_amount: { type: Number, required: true }, // cart subtotal must be >= this to qualify
+  percent: { type: Number, required: true },    // discount percentage
+  start_date: { type: Date, default: null },    // null = no start restriction
+  end_date: { type: Date, default: null },      // null = no end restriction
+  active: { type: Boolean, default: true },
+  created_at: { type: Date, default: Date.now },
+});
+
+// Atomic auto-increment sequences (e.g. invoice numbers) — a monotonically
+// increasing counter that never revisits a value, unlike deriving a number
+// from a document count (which shrinks whenever something gets deleted).
+const counterSchema = new Schema({
+  _id: { type: String, required: true },
+  seq: { type: Number, required: true, default: 0 },
 });
 
 const settingSchema = new Schema({
@@ -142,6 +198,9 @@ const Setting = mongoose.model('Setting', settingSchema);
 const Return = mongoose.model('Return', returnSchema);
 const User = mongoose.model('User', userSchema);
 const Expense = mongoose.model('Expense', expenseSchema);
+const DeletedInvoice = mongoose.model('DeletedInvoice', deletedInvoiceSchema);
+const Discount = mongoose.model('Discount', discountSchema);
+const Counter = mongoose.model('Counter', counterSchema);
 
 let connectPromise = null;
 function connect() {
@@ -173,4 +232,7 @@ module.exports = {
   Return,
   User,
   Expense,
+  DeletedInvoice,
+  Discount,
+  Counter,
 };

@@ -10,9 +10,16 @@ export default function Billing({ money, settings, onDone }) {
   const [discount, setDiscount] = useState(0);
   const [taxRate, setTaxRate] = useState(Number(settings.tax_rate || 5));
   const [status, setStatus] = useState('paid');
+  const [notes, setNotes] = useState('');
   const [err, setErr] = useState('');
 
+  const [offers, setOffers] = useState([]);
+  const [appliedOffer, setAppliedOffer] = useState(null); // offer currently reflected in `discount`
+  const [manualDiscount, setManualDiscount] = useState(false); // true once staff types the discount directly
+  const [dismissedOfferId, setDismissedOfferId] = useState(null); // offer removed via the "Remove" link
+
   useEffect(() => { api.get('/products').then(setProducts); }, []);
+  useEffect(() => { api.get('/discounts').then(setOffers).catch(() => {}); }, []);
 
   const add = (p) => {
     setErr('');
@@ -36,6 +43,43 @@ export default function Billing({ money, settings, onDone }) {
   // Selling prices are tax-inclusive. Gross = sum of prices; base + tax are extracted.
   const gross = cart.reduce((s, c) => s + c.unit_price * c.qty, 0);
   const cost = cart.reduce((s, c) => s + c.unit_cost * c.qty, 0);
+
+  // Best qualifying tiered offer for the current cart total (highest threshold met, within its date window).
+  const today = new Date();
+  const bestOffer = offers
+    .filter(o => o.active !== false)
+    .filter(o => gross >= o.min_amount)
+    .filter(o => (!o.start_date || new Date(o.start_date) <= today) && (!o.end_date || today <= new Date(o.end_date)))
+    .sort((a, b) => b.min_amount - a.min_amount)[0] || null;
+  const bestOfferId = bestOffer ? bestOffer.id : null;
+
+  useEffect(() => {
+    if (manualDiscount) return; // staff took manual control — never auto-overwrite
+    if (!bestOffer) {
+      setAppliedOffer((prev) => {
+        if (prev) setDiscount(0);
+        return null;
+      });
+      return;
+    }
+    if (dismissedOfferId === bestOffer.id) return; // staff explicitly removed this tier for this bill
+    const amt = Math.round(gross * bestOffer.percent) / 100; // (gross * percent/100), rounded to cents
+    setDiscount(amt);
+    setAppliedOffer(bestOffer);
+  }, [bestOfferId, gross, manualDiscount, dismissedOfferId]);
+
+  const editDiscountManually = (val) => {
+    setManualDiscount(true);
+    setAppliedOffer(null);
+    setDiscount(val);
+  };
+  const removeOffer = () => {
+    setDismissedOfferId(appliedOffer.id);
+    setAppliedOffer(null);
+    setDiscount(0);
+  };
+  const reapplyOffer = () => setDismissedOfferId(null);
+
   const disc = Number(discount) || 0;
   const total = gross - disc;                       // what the customer pays
   const rate = Number(taxRate) || 0;
@@ -50,7 +94,8 @@ export default function Billing({ money, settings, onDone }) {
     try {
       const r = await api.post('/invoices', {
         ...cust,
-        discount: disc, tax_rate: Number(taxRate), status,
+        discount: disc, tax_rate: Number(taxRate), status, notes,
+        discount_label: appliedOffer ? appliedOffer.label : '',
         items: cart.map(c => ({ product_id: c.product_id, qty: c.qty, unit_price: c.unit_price })),
       });
       alert('Invoice ' + r.invoice_no + ' created.');
@@ -109,7 +154,19 @@ export default function Billing({ money, settings, onDone }) {
               <div className="field"><label>Phone</label><input value={cust.customer_phone} onChange={e => setCust({ ...cust, customer_phone: e.target.value })} /></div>
               <div className="field"><label>Email</label><input type="email" value={cust.customer_email} onChange={e => setCust({ ...cust, customer_email: e.target.value })} /></div>
             </div>
-            <div className="field"><label>Discount</label><input type="number" value={discount} onChange={e => setDiscount(e.target.value)} /></div>
+            <div className="field"><label>Discount</label><input type="number" value={discount} onChange={e => editDiscountManually(e.target.value)} /></div>
+            {appliedOffer && (
+              <div className="hint" style={{ marginTop: -8, marginBottom: 14, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span>🎟️ <strong>{appliedOffer.label}</strong> applied automatically</span>
+                <button type="button" className="btn ghost sm" onClick={removeOffer}>Remove</button>
+              </div>
+            )}
+            {!appliedOffer && bestOffer && dismissedOfferId === bestOffer.id && (
+              <div className="hint" style={{ marginTop: -8, marginBottom: 14, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span>Offer available: <strong>{bestOffer.label}</strong></span>
+                <button type="button" className="btn ghost sm" onClick={reapplyOffer}>Apply</button>
+              </div>
+            )}
             <div className="field"><label>Tax rate %</label><input type="number" value={taxRate} onChange={e => setTaxRate(e.target.value)} /></div>
             <div className="field"><label>Payment Status</label>
               <div style={{ display: 'flex', gap: 8 }}>
@@ -117,6 +174,7 @@ export default function Billing({ money, settings, onDone }) {
                 <button type="button" className={status === 'pending' ? 'btn sm' : 'btn ghost sm'} style={{ flex: 1 }} onClick={() => setStatus('pending')}>Pending</button>
               </div>
             </div>
+            <div className="field"><label>Comments</label><textarea rows={2} value={notes} onChange={e => setNotes(e.target.value)} placeholder="Optional note about this sale…" /></div>
 
             <div className="totrow"><span>Items (incl. tax)</span><span>{money(gross)}</span></div>
             <div className="totrow"><span>Discount</span><span>− {money(disc)}</span></div>

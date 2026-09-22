@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../api';
 
-export default function Invoices({ money }) {
+export default function Invoices({ money, user }) {
   const [invoices, setInvoices] = useState([]);
   const [sel, setSel] = useState(null);
   const [editSel, setEditSel] = useState(null);
+  const [deleting, setDeleting] = useState(null);
 
   const load = () => api.get('/invoices').then(setInvoices);
   useEffect(() => { load(); }, []);
@@ -13,6 +14,20 @@ export default function Invoices({ money }) {
     e.stopPropagation();
     await api.put('/invoices/' + id + '/status', { status: 'paid' });
     load();
+  };
+
+  const deleteInvoice = async (inv, e) => {
+    e.stopPropagation();
+    if (!window.confirm(
+      `Delete invoice ${inv.invoice_no}? This restocks its items back into inventory and reverses it out of the ` +
+      `dashboard totals. This cannot be undone, though a record is kept in the Deleted Bills audit log.`
+    )) return;
+    setDeleting(inv.id);
+    try {
+      await api.del('/invoices/' + inv.id);
+      load();
+    } catch (e2) { alert(e2.message); }
+    setDeleting(null);
   };
 
   return (
@@ -36,7 +51,12 @@ export default function Invoices({ money }) {
                 <td className="right">
                   {i.status !== 'paid' && <button className="btn ghost sm" onClick={(e) => markPaid(i.id, e)} style={{ marginRight: 6 }}>Mark Paid</button>}
                   <button className="btn ghost sm" onClick={() => setEditSel(i)} style={{ marginRight: 6 }}>Edit</button>
-                  <button className="btn ghost sm" onClick={() => open(i.id)}>View</button>
+                  <button className="btn ghost sm" onClick={() => open(i.id)} style={{ marginRight: 6 }}>View</button>
+                  {user && user.role === 'admin' && (
+                    <button className="btn ghost sm" style={{ color: '#c62828' }} disabled={deleting === i.id} onClick={(e) => deleteInvoice(i, e)}>
+                      {deleting === i.id ? 'Deleting…' : 'Delete'}
+                    </button>
+                  )}
                 </td>
               </tr>
             ))}
@@ -56,6 +76,7 @@ function EditInvoiceModal({ inv, onClose, onSaved }) {
     customer_phone: inv.customer_phone || '',
     customer_email: inv.customer_email || '',
     status: inv.status || 'paid',
+    notes: inv.notes || '',
   });
   const [err, setErr] = useState('');
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
@@ -83,6 +104,7 @@ function EditInvoiceModal({ inv, onClose, onSaved }) {
             <button type="button" className={f.status === 'pending' ? 'btn sm' : 'btn ghost sm'} style={{ flex: 1 }} onClick={() => setF({ ...f, status: 'pending' })}>Pending</button>
           </div>
         </div>
+        <div className="field"><label>Comments</label><textarea rows={2} value={f.notes} onChange={set('notes')} placeholder="Optional note about this sale…" /></div>
         <div className="modal-actions">
           <button className="btn ghost" onClick={onClose}>Cancel</button>
           <button className="btn" onClick={save}>Save</button>
@@ -142,6 +164,8 @@ function InvoiceModal({ inv, money, onClose }) {
               <div className="nm" style={{ textTransform: 'capitalize' }}>{inv.status}</div>
             </div>
           </div>
+
+          {inv.notes && <div className="inv-internal-note"><strong>Internal note:</strong> {inv.notes}</div>}
 
           <table className="inv-table">
             <thead><tr><th>Item</th><th className="right">Qty</th><th className="right">Unit Price</th><th className="right">Amount</th></tr></thead>

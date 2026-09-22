@@ -12,6 +12,8 @@ import Invoices from './views/Invoices';
 import Returns from './views/Returns';
 import Costing from './views/Costing';
 import Expenses from './views/Expenses';
+import DeletedInvoices from './views/DeletedInvoices';
+import Offers from './views/Offers';
 
 const NAV = [
   ['dashboard', 'Dashboard', '📊'],
@@ -22,6 +24,7 @@ const NAV = [
   ['invoices', 'Sales History', '📁'],
   ['returns', 'Returns', '↩️'],
   ['expenses', 'Expenses', '💸'],
+  ['offers', 'Offers & Discounts', '🎟️'],
   ['costing', 'Landing Cost Calc', '🧮'],
 ];
 
@@ -54,7 +57,7 @@ export default function App() {
   if (!authChecked) return null;
   if (!user) return <Login onLogin={setUser} />;
 
-  const nav = user.role === 'admin' ? [...NAV, ['users', 'Users', '👤']] : NAV;
+  const nav = user.role === 'admin' ? [...NAV, ['deleted', 'Deleted Bills', '🗑️'], ['users', 'Users', '👤']] : NAV;
 
   return (
     <div className="app">
@@ -81,10 +84,12 @@ export default function App() {
         {view === 'products' && <Products money={money} />}
         {view === 'categories' && <Categories money={money} />}
         {view === 'purchases' && <Purchases money={money} />}
-        {view === 'invoices' && <Invoices money={money} />}
+        {view === 'invoices' && <Invoices money={money} user={user} />}
         {view === 'returns' && <Returns money={money} />}
         {view === 'expenses' && <Expenses money={money} />}
+        {view === 'offers' && <Offers money={money} />}
         {view === 'costing' && <Costing />}
+        {view === 'deleted' && user.role === 'admin' && <DeletedInvoices money={money} />}
         {view === 'users' && user.role === 'admin' && <Users currentUser={user} />}
       </main>
     </div>
